@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POINSOT: A Five-Point View of Simulation-Only Training for Humanoid Loco-Manipulation</title>
+<meta name="description" content="POINSOT: a five-point view of simulation-only training for humanoid loco-manipulation. Videos, results and citation.">
+<meta property="og:title" content="POINSOT: A Five-Point View of Simulation-Only Training for Humanoid Loco-Manipulation">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xiaodao-chen.github.io/poinsot/">
+<meta property="og:description" content="A humanoid VLA fine-tuned entirely in simulation climbs stairs, picks up objects and opens a door on a real Unitree G1.">
+<meta property="og:image" content="https://xiaodao-chen.github.io/poinsot/static/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://xiaodao-chen.github.io/poinsot/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='15' r='5' fill='%23d64b3b'/%3E%3Ccircle cx='5' cy='11' r='4' fill='%232f6db5'/%3E%3Ccircle cx='27' cy='11' r='4' fill='%232f6db5'/%3E%3Ccircle cx='10' cy='27' r='4' fill='%232e9b57'/%3E%3Ccircle cx='22' cy='27' r='4' fill='%232e9b57'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<header>
+  <video id="hero" src="static/video/hero.mp4" poster="static/img/hero_end.jpg" muted playsinline autoplay preload="auto" aria-label="Animation: a humanoid climbs a spiral staircase out of a blue simulated room into a real one and picks up an apple"></video>
+  <div class="title">
+    <h1>POINSOT</h1>
+    <p>A Five-Point View of Simulation-Only Training for Humanoid Loco-Manipulation</p>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#abstract">Abstract</a><a href="#video">Video</a><a href="#real">Real robot</a><a href="#simulation">Simulation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
+</nav>
+
+<main>
+<section class="band who">
+  <p class="authors">
+    <span><a href="https://xiaodao-chen.github.io/">Hongming Chen</a><sup>1,2,*</sup></span>
+    <span>Yudong Fan<sup>1,*</sup></span>
+    <span>Qize Yu<sup>3,*</sup></span>
+    <span>Xinhang Liu<sup>1</sup></span>
+    <span>Hongxi Wang<sup>1</sup></span>
+    <span>Ziliang Li<sup>1,2</sup></span>
+    <span>Teli Ma<sup>1,4</sup></span>
+    <span>Jiangpeng Hu<sup>1</sup></span>
+    <span>Zhuoran Li<sup>1,6</sup></span>
+    <span>Zehui Zhao<sup>1</sup></span>
+    <span>Liang Pan<sup>1,3</sup></span>
+    <span>Heming Wang<sup>1</sup></span>
+    <span>Yuntao Ma<sup>1</sup></span>
+    <span>Qiming Zhang<sup>1,†</sup></span>
+    <span>Ping Luo<sup>5,†</sup></span>
+    <span>Tingxiang Fan<sup>1,†</sup></span>
+  </p>
+  <p class="affil">
+    <span><sup>1</sup>Light Origins</span> <span><sup>2</sup>Sun Yat-sen University</span> <span><sup>3</sup>Peking University</span> <span><sup>4</sup>HKUST (GZ)</span> <span><sup>5</sup>The University of Hong Kong</span> <span><sup>6</sup>Harbin Institute of Technology, Shenzhen</span><br>
+    <span><sup>*</sup>Equal contribution</span> <span><sup>†</sup>Corresponding authors</span>
+  </p>
+  <p class="links">
+    <a href="#video">Video</a>
+    <a href="#citation">BibTeX</a>
+    <!-- When they are out, replace each span with: <a href="URL">Paper</a> -->
+    <span>Paper (coming soon)</span>
+    <span>Code (coming soon)</span>
+  </p>
+</section>
+
+<section class="band abstract" id="abstract">
+  <h2>Abstract</h2>
+  <div>
+    <p>Climbing stairs to retrieve an object requires a humanoid to coordinate foot placement with a precise reach. Such demonstrations are difficult to collect through whole-body teleoperation, particularly when the terrain or object placement changes. We present POINSOT, a Five-<b>POIN</b>t <b>S</b>imulation-<b>O</b>nly <b>T</b>raining framework for fine-tuning humanoid vision-language-action (VLA) models entirely in simulation. A five-point target specifies the position and heading of the pelvis, the pose of each palm, and the position of each ankle. We use this representation both to generate demonstrations and to command the robot.</p>
+    <p>We train a whole-body tracker on flat ground and stairs using a terrain-conditioned world model and a multiscale tracking reward. The tracker achieves centimeter-level hand accuracy on flat ground and traverses stairs without direct terrain observations. To generate demonstrations, we freeze the tracker and execute each programmatically generated motion at multiple object placements. A closed-form feedback law adjusts the palm targets during execution. We pair rendered onboard views of successful rollouts with the corrected targets to fine-tune π<sub>0.5</sub>.</p>
+    <p>In a controlled comparison on simulated stair trajectories, a VLA predicting five-point targets succeeds in 98.9% of episodes, compared with 40.9% for a VLA predicting tracker latents. The five-point interface lets the tracker update position errors between VLA predictions. On a Unitree G1, a single VLA fine-tuned in simulation climbs stairs and grasps an object at the top, picks up objects from the floor, and presses a button to open a door. We will release the code.</p>
+  </div>
+  <blockquote>
+    <p>“… all is abridged and simplified, as soon as we place ourselves in a right point of view.”</p>
+    <footer>Louis Poinsot, <cite>Outlines of a New Theory of Rotatory Motion</cite>, 1834</footer>
+  </blockquote>
+</section>
+
+<section class="band" id="video">
+  <h2>Video</h2>
+  <a class="yt wide" id="yt" data-id="4sbmlbD39kU" href="https://www.youtube.com/watch?v=4sbmlbD39kU" style="background-image:url(static/img/poinsot.jpg)" aria-label="Play the POINSOT paper video with narration and subtitles, 4 minutes 16 seconds"></a>
+  <p class="note"><a href="https://www.youtube.com/watch?v=4sbmlbD39kU">Watch on YouTube</a></p>
+</section>
+
+<section class="band sand" id="real">
+  <h2>One VLA checkpoint on a real Unitree G1</h2>
+  <p class="lead">The VLA is fine-tuned without any real-robot demonstrations. An operator issues one instruction per skill, and the policy acts from head and wrist cameras. All clips play in real time.</p>
+  <div class="tabs" role="group" aria-label="Real-robot task"></div>
+  <video id="rv" class="wide" controls muted loop playsinline preload="none"></video>
+  <div class="steps" id="steps" aria-label="Operator instructions"></div>
+  <p class="note" id="rnote"></p>
+  <div class="tables trials">
+  <div class="scroll"><table class="slim">
+    <caption>Real-robot trials</caption>
+    <thead><tr><th>Task</th><th class="n">Successful trials</th></tr></thead>
+    <tbody>
+      <tr><td>Climb stairs and grasp the apple</td><td class="n">2 / 3</td></tr>
+      <tr><td>Press the button and walk through the door</td><td class="n">3 / 3</td></tr>
+      <tr><td>Pick up the apple from the bed and throw it into the bin</td><td class="n">3 / 3</td></tr>
+      <tr><td>Pick up the apple from the floor</td><td class="n">3 / 3</td></tr>
+    </tbody>
+  </table></div>
+  <div>
+    <h3>Setup</h3>
+    <p>The VLA and the tracker run on a laptop with an RTX 5080 GPU, which talks to the robot over Wi-Fi with a latency of about 120 ms. An Odin sensor provides odometry.</p>
+    <p>The operator chooses when to switch instructions. The same checkpoint and the same tracker run all tasks.</p>
+  </div>
+  </div>
+</section>
+
+<section class="band blue" id="simulation">
+  <h2>The same task in closed-loop simulation</h2>
+  <p class="lead">The VLA replans every 0.2 s from the three onboard views. Colored curves are its predicted targets for the <b>pelvis</b> (red), <b>palms</b> (blue) and <b>ankles</b> (green).</p>
+  <figure>
+    <video class="wide" data-auto src="static/video/sim_climb.mp4" poster="static/img/sim_climb.jpg" muted loop playsinline controls preload="none"></video>
+    <figcaption>Climb the stairs, then pick up the apple with the left hand. Right column: head, left wrist and right wrist cameras. 1.5× speed.</figcaption>
+  </figure>
+  <div class="two">
+    <figure>
+      <video data-auto src="static/video/sim_climb2.mp4" poster="static/img/sim_climb2.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption>A second scene, picking up with the right hand. 1.4× speed.</figcaption>
+    </figure>
+    <figure>
+      <video data-auto src="static/video/stairs.mp4" poster="static/img/stairs.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption>The tracker alone on spiral, U-shaped and L-shaped stairs. It receives no terrain observations.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="method">
+  <h2>Five points connect the tracker, the data and the VLA</h2>
+  <figure class="scrollfig">
+    <div class="scroll"><img src="static/img/pipeline.jpg" width="2200" height="885" loading="lazy" alt="Method overview in three parts: a five-point tracker, data generation from code, and a VLA that predicts the same five-point target"></div>
+    <figcaption>(a) The tracker follows five-point targets. (b) A task program generates a reference motion, which the frozen tracker executes in simulation while the palm targets are corrected. (c) The VLA learns to predict the corrected targets, and the same tracker executes them on the robot.</figcaption>
+  </figure>
+  <div class="split">
+    <video data-auto src="static/video/points.mp4" poster="static/img/points.jpg" muted loop playsinline controls preload="none"></video>
+    <div>
+      <h3>The five-point target</h3>
+      <dl>
+        <dt class="pel">Pelvis</dt><dd>position and heading</dd>
+        <dt class="pal">Palms</dt><dd>full pose of each palm</dd>
+        <dt class="ank">Ankles</dt><dd>position of each ankle</dd>
+      </dl>
+      <p>Ankle targets say where to step, so footholds stay fixed while palm targets move toward the object. Between VLA predictions, the tracker keeps updating position errors from odometry at 50 Hz.</p>
+    </div>
+  </div>
+  <h3>From a task program to training images</h3>
+  <div class="two">
+    <figure><video data-auto src="static/video/refs.mp4" poster="static/img/refs.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Generate.</b> A program solves a key pose for each skill, and a motion generator connects them. Shown as executed by the tracker; object motion is illustrative.</figcaption></figure>
+    <figure><video data-auto src="static/video/physics.mp4" poster="static/img/physics.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Execute.</b> The frozen tracker follows the reference in physics simulation. 4× speed.</figcaption></figure>
+    <figure><video data-auto src="static/video/placements.mp4" poster="static/img/placements.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Correct.</b> One reference, four object placements. A closed-form feedback law moves the reference palm (gray) to the corrected palm (blue). 0.4× speed.</figcaption></figure>
+    <figure><video data-auto src="static/video/renders.mp4" poster="static/img/renders.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Render.</b> Successful rollouts are rendered from the head (top) and wrist (bottom) cameras with different materials, lighting and furniture.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="results">
+  <h2>Results</h2>
+  <h3>The tracker is precise on flat ground and reliable on stairs</h3>
+  <p>On 128 held-out stair clips, our tracker completes far more trials than every baseline, although it receives no direct terrain observations. It also has the lowest pelvis and hand errors on flat ground. Anchor 1 follows the ankles slightly more closely.</p>
+  <div class="scroll"><table>
+    <caption>Comparison with general whole-body trackers in simulation</caption>
+    <thead>
+      <tr><th rowspan="2" class="name">Tracker</th><th colspan="3" class="g">Capability</th><th colspan="3" class="g">Stair success (%) ↑</th><th colspan="4" class="g">Flat-ground tracking error ↓</th></tr>
+      <tr><th>Sparse hand–foot targets</th><th>Global tracking</th><th>Stair training</th><th>Up</th><th>Down</th><th>All</th><th>Pelvis (cm)</th><th>Hand (cm)</th><th>Hand rot. (deg)</th><th>Ankle (cm)</th></tr>
+    </thead>
+    <tbody id="t1"></tbody>
+  </table></div>
+  <p class="note">Mean ± standard deviation, across runs for stair success and across clips for flat-ground errors. All trackers run in MuJoCo with hard contact, which gives Anchor 1 its better result.</p>
+  <div class="split"><figure>
+    <div class="pair"><b>Anchor 1</b><b>Ours</b></div>
+    <video data-auto src="static/video/compare.mp4" poster="static/img/compare.jpg" muted loop playsinline controls preload="none"></video>
+    <figcaption>One example trial on the same stairs. The reference is shown in blue.</figcaption>
+  </figure>
+  <div>
+    <h3>What counts as success</h3>
+    <p>The robot must not fall, and one second after the clip ends its pelvis must be close to the final reference in both horizontal position and height.</p>
+    <p>The held-out clips come from GRAIL and cover climbing and descending, straight and turning paths, and a range of riser heights. Our own stair training motions come entirely from task programs.</p>
+  </div></div>
+
+  <div class="tables">
+    <div>
+      <h3>Five-point targets keep position feedback in the loop</h3>
+      <p>Both VLAs share the same training rollouts and the same frozen tracker. Predicting tracker latents bypasses the position update between queries, and far fewer episodes succeed.</p>
+      <div class="scroll"><table>
+        <caption>VLA action interface on simulated stairs</caption>
+        <thead><tr><th>VLA action</th><th class="n">Episodes</th><th class="n">Success (%) ↑</th></tr></thead>
+        <tbody>
+          <tr><td>Latent token</td><td class="n">537 / 1,314</td><td class="n">40.9</td></tr>
+          <tr class="us"><td>Five-point target</td><td class="n">1,300 / 1,314</td><td class="n"><b>98.9</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="scroll"><table>
+        <caption>Effect of the position update rate</caption>
+        <thead><tr><th>VLA action</th><th class="n">Position feedback</th><th class="n">Success (%) ↑</th></tr></thead>
+        <tbody>
+          <tr><td>Latent token</td><td class="n">none</td><td class="n">35.0 ± 2.2</td></tr>
+          <tr><td>Five-point target</td><td class="n">5 Hz</td><td class="n">91.7 ± 0.5</td></tr>
+          <tr><td>Five-point target</td><td class="n">10 Hz</td><td class="n">97.3 ± 1.7</td></tr>
+          <tr><td>Five-point target</td><td class="n">25 Hz</td><td class="n">98.7 ± 0.5</td></tr>
+          <tr class="us"><td>Five-point target</td><td class="n">50 Hz</td><td class="n"><b>99.3 ± 0.5</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Policies are evaluated on the trajectories used for fine-tuning, in the original scene and a recolored version. The update-rate study uses 100 of these trajectories, three runs each.</p>
+    </div>
+    <div>
+      <h3>Varying object placement makes manipulation robust</h3>
+      <p>Each model is fine-tuned on the same number of rendered rollouts. Executing every reference at many placements improves success on all three tasks.</p>
+      <div class="scroll"><table>
+        <caption>Object-placement augmentation, closed-loop success in simulation (%) ↑</caption>
+        <thead><tr><th>Task</th><th class="n">Original placement</th><th class="n">Augmented</th></tr></thead>
+        <tbody>
+          <tr><td>Move an object on the table</td><td class="n">55.0</td><td class="n"><b>92.7</b></td></tr>
+          <tr><td>Pick up from the floor</td><td class="n">26.7</td><td class="n"><b>85.3</b></td></tr>
+          <tr><td>Bed to bin</td><td class="n">29.3</td><td class="n"><b>87.7</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Mean of three runs of 100 episodes per task. Test placements lie within the augmentation range.</p>
+      <figure><img src="static/img/fig_render_cmp.jpg" loading="lazy" alt="Three frames of one pick-and-place rollout in three rows: 3D Gaussian splatting, our renderer, and our renderer with scene randomization">
+      <figcaption>The same rollout rendered with 3DGS (top), our renderer (middle) and our renderer with scene randomization (bottom).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="citation">
+  <h2>Citation</h2>
+  <p class="lead">If you find this work useful, please cite:</p>
+  <div class="bib"><button id="copy" type="button">Copy</button>
+<pre class="scroll"><code id="bib">@misc{chen2026poinsot,
+  title  = {{POINSOT}: A Five-Point View of Simulation-Only Training for Humanoid Loco-Manipulation},
+  author = {Chen, Hongming and Fan, Yudong and Yu, Qize and Liu, Xinhang and Wang, Hongxi and Li, Ziliang and Ma, Teli and Hu, Jiangpeng and Li, Zhuoran and Zhao, Zehui and Pan, Liang and Wang, Heming and Ma, Yuntao and Zhang, Qiming and Luo, Ping and Fan, Tingxiang},
+  year   = {2026}
+}</code></pre></div>
+</section>
+</main>
+<script src="static/main.js"></script>
+</body>
+</html>
